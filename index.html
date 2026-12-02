@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Enxoval do Miguel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="cloud" aria-hidden="true">☁️ 🧸 ☁️</div>
+    <div class="stars" aria-hidden="true">★ ★ ★</div>
+    <h1>Enxoval do Miguel</h1>
+    <p>Nascimento previsto: 06/04/2027 • checklist essencial para os primeiros 6 meses 💙</p>
+    <button id="authBtn" class="btn ghost" type="button">Entrar para editar</button>
+  </header>
+
+  <div class="tabs wrap" role="tablist" aria-label="Seções da página">
+    <button role="tab" id="tab-enxoval" aria-controls="painel-enxoval" data-hash="enxoval" type="button">🧺 Enxoval</button>
+    <button role="tab" id="tab-gestacao" aria-controls="painel-gestacao" data-hash="gestacao" type="button">🤰 Gestação</button>
+  </div>
+
+  <main class="wrap">
+    <section id="painel-enxoval" role="tabpanel" aria-labelledby="tab-enxoval">
+      <div class="panel">
+        <div class="progressText"><span>Progresso do enxoval</span><span id="count">Carregando…</span></div>
+        <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+        <div class="actions">
+          <button class="btn primary" id="shareBtn" type="button">Enviar resumo pelo WhatsApp</button>
+          <button class="btn secondary" type="button" onclick="window.print()">Salvar / imprimir</button>
+          <button class="btn secondary editor-only" id="resetBtn" type="button">Limpar marcações</button>
+        </div>
+        <p class="note viewer-only">Você está no modo visualização. As marcações são atualizadas por quem organiza o enxoval.</p>
+      </div>
+      <div class="months" id="list"></div>
+    </section>
+
+    <section id="painel-gestacao" role="tabpanel" aria-labelledby="tab-gestacao" hidden>
+      <form id="updateForm" class="panel editor-only">
+        <h2>Nova atualização</h2>
+        <div class="grid">
+          <label class="field">Semana *
+            <input name="week" type="number" min="1" max="42" required>
+          </label>
+          <label class="field">Data do exame
+            <input name="exam_date" type="date">
+          </label>
+          <label class="field">Tamanho (cm)
+            <input name="size_cm" type="number" min="0" step="0.1">
+          </label>
+          <label class="field">Peso (g)
+            <input name="weight_g" type="number" min="0" step="1">
+          </label>
+        </div>
+        <label class="field">Observações
+          <textarea name="notes" rows="3" maxlength="1000" placeholder="Ex.: Miguel está do tamanho de um limão 🍋"></textarea>
+        </label>
+        <label class="field">Fotos do ultrassom (até 6)
+          <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        </label>
+        <p class="note">⚠️ Antes de enviar, recorte o nome da mãe, o hospital e outros dados pessoais da imagem. As fotos ficarão visíveis para quem tiver o link.</p>
+        <button class="btn primary" type="submit">Salvar atualização</button>
+      </form>
+      <div id="timeline" class="timeline"></div>
+    </section>
+  </main>
+
+  <footer>Feito especialmente para o Miguel 🍼💙</footer>
+
+  <dialog id="loginDialog">
+    <form id="loginForm">
+      <h2>Entrar para editar</h2>
+      <label class="field">E-mail <input name="email" type="email" autocomplete="username" required></label>
+      <label class="field">Senha <input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="actions">
+        <button class="btn primary" type="submit">Entrar</button>
+        <button class="btn secondary" type="button" id="cancelLogin">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
