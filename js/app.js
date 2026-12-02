@@ -219,7 +219,7 @@ function setupAuth() {
     e.preventDefault();
     const f = e.target;
     const { error } = await sb.auth.signInWithPassword({ email: f.email.value, password: f.password.value });
-    if (error) return toast('E-mail ou senha inválidos.', true);
+    if (error) return toast('Erro no login: ' + error.message, true);
     f.reset(); dlg.close(); toast('Modo edição ativado.');
   });
   sb.auth.onAuthStateChange((_evt, s) => {
